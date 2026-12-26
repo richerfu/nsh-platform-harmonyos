@@ -72,13 +72,13 @@ jobs:
           git diff --exit-code arkts/src/main/cpp/types/libnsh_platform_harmonyos/Index.d.ts
       - name: The nsh CLI
         run: |
-          curl -fsSL https://nsh.dev/install.sh | NSH_VERSION=v0.11.0 sh
+          curl -fsSL https://nsh.dev/install.sh | NSH_VERSION=v0.11.1 sh
           echo "$HOME/.nsh/bin" >> "$GITHUB_PATH"
       - name: The platform packages Rust and TSX apps with nsh
         run: |
           export OHOS_NDK_HOME=~/ohos-sdk/openharmony
           cargo install --path . --locked --force
-          nsh -V | grep -F '0.11.0'
+          nsh -V | grep -F '0.11.1'
           sample=$(mktemp -d)
           trap 'rm -rf "$sample"' EXIT
           for app in counter counter-tsx; do
